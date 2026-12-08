@@ -164,4 +164,16 @@ class GumballMachineTest {
         assertEquals(State.IDLE, m.getState());
         assertEquals(3, m.getGumballs());
     }
+
+    // ---------- Регресс: model checker-ийн сөрөг жишээ ----------
+
+    @Test
+    void regression_lastGumballSold_soldOutHasNoCoin() {
+        GumballMachine m = new GumballMachine(1);
+        m.insertCoin();
+        m.turnCrank();
+        assertEquals(State.SOLD_OUT, m.getState());
+        assertEquals(0, m.getGumballs());
+        assertFalse(m.hasCoin());   // I3: hasCoin == true <=> state == READY
+    }
 }
