@@ -44,3 +44,26 @@ stateDiagram-v2
 ```
 
 Тэмдэглэл: `refill(n <= 0)` нь бүх төлөвт үл тоомсорлогдож `false` буцаана, төлөв өөрчлөгдөхгүй.
+
+## Хэсэг B: Шилжилтийн хүснэгт ба тестүүд
+
+| № | Эх төлөв | Event | Guard | Очих төлөв | Тестийн нэр |
+|---|---|---|---|---|---|
+| S1 | [*] | new(n) | n > 0 | IDLE | init_positiveGumballs_goesIdle |
+| S2 | [*] | new(n) | n == 0 | SOLD_OUT | init_zeroGumballs_goesSoldOut |
+| 1 | IDLE | insertCoin | — | READY | idle_insertCoin_goesReady |
+| 2 | IDLE | ejectCoin | — | IDLE | idle_ejectCoin_ignored |
+| 3 | IDLE | turnCrank | — | IDLE | idle_turnCrank_ignored |
+| 4 | IDLE | refill(n>0) | — | IDLE | idle_refill_addsGumballsStaysIdle |
+| 5 | READY | insertCoin | — | READY | ready_insertCoin_ignoredStaysReady |
+| 6 | READY | ejectCoin | — | IDLE | ready_ejectCoin_goesIdle |
+| 7 | READY | turnCrank | gumballs > 1 | IDLE | ready_turnCrank_gumballsGreaterThan1_goesIdle |
+| 8 | READY | turnCrank | gumballs == 1 | SOLD_OUT | ready_turnCrank_gumballsEquals1_goesSoldOut |
+| 9 | READY | refill(n>0) | — | READY | ready_refill_addsGumballsStaysReady |
+| 10 | SOLD_OUT | insertCoin | — | SOLD_OUT | soldOut_insertCoin_ignored |
+| 11 | SOLD_OUT | ejectCoin | — | SOLD_OUT | soldOut_ejectCoin_ignored |
+| 12 | SOLD_OUT | turnCrank | — | SOLD_OUT | soldOut_turnCrank_ignored |
+| 13 | SOLD_OUT | refill(n>0) | — | IDLE | soldOut_refill_goesIdle |
+| — | дурын | refill(n<=0) | n <= 0 | өөрчлөгдөхгүй | any_refillNonPositive_ignored |
+
+`results/mvn-test-B.txt`: Tests run: 16, Failures: 0, Errors: 0, Skipped: 0
